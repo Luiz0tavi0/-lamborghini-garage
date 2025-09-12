@@ -6,13 +6,13 @@ import { CAR_ASSETS_BASE_URL } from '../../constants/car';
 import BuyButton from '../BuyButton';
 import { useEffect, useState } from 'react';
 import { CarModel } from './props';
-import { loadCardData } from './actions';
+import { handleNextItem, handlePreviousItem, loadCardData } from './actions';
 
 const CardView = () => {
     const [carData, setCarData] = useState<CarModel | null>(null)
     useEffect(() => {
         (async () => {
-            loadCardData(10, setCarData);
+            loadCardData(1, setCarData);
             console.log(carData)
         })()
     }, [])
@@ -43,9 +43,9 @@ const CardView = () => {
     }
     const renderPriceControl = () => (
         <View style={styles.priceLabelContainer}>
-            <Button title='<' color={"#01A6B6"} onPress={() => { }} />
+            <Button title='<' color={"#01A6B6"} onPress={() => handlePreviousItem(carData, setCarData)} />
             <Text style={styles.priceLabel}>{carData?.price}</Text>
-            <Button title='>' color={"#01A6B6"} onPress={() => { }} />
+            <Button title='>' color={"#01A6B6"} onPress={() => handleNextItem(carData, setCarData)} />
         </View>
     )
 
