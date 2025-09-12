@@ -10,12 +10,11 @@ import { handleNextItem, handlePreviousItem, loadCardData } from './actions';
 
 const CardView = () => {
     const [carData, setCarData] = useState<CarModel | null>(null)
+    
     useEffect(() => {
-        (async () => {
-            loadCardData(1, setCarData);
-            console.log(carData)
-        })()
-    }, [])
+        (async () => loadCardData(1, setCarData))()
+    }, []);
+
     const renderLogoBox = () => {
         return (
             <View style={styles.logoContainer}>
@@ -43,9 +42,9 @@ const CardView = () => {
     }
     const renderPriceControl = () => (
         <View style={styles.priceLabelContainer}>
-            <Button title='<' color={"#01A6B6"} onPress={() => handlePreviousItem(carData, setCarData)} />
+            <Button title='<' color={carData && carData.id > 1 ? "#01A6B6" : "#01a7b61d"} onPress={() => handlePreviousItem(carData, setCarData)} />
             <Text style={styles.priceLabel}>{carData?.price}</Text>
-            <Button title='>' color={"#01A6B6"} onPress={() => handleNextItem(carData, setCarData)} />
+            <Button title='>' color={carData && carData.id == 10 ? "#01a7b61d" : "#01A6B6"} onPress={() => handleNextItem(carData, setCarData)} />
         </View>
     )
 
