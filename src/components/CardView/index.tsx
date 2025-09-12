@@ -4,8 +4,18 @@ import { styles } from './styles';
 import Divider from '../Divider';
 import { CAR_ASSETS_BASE_URL } from '../../constants/car';
 import BuyButton from '../BuyButton';
+import { useEffect, useState } from 'react';
+import { CarModel } from './props';
+import { loadCardData } from './actions';
 
 const CardView = () => {
+    const [carData, setCarData] = useState<CarModel | null>(null)
+    useEffect(() => {
+        (async () => {
+            loadCardData(10, setCarData);
+            console.log(carData)
+        })()
+    }, [])
     const renderLogoBox = () => {
         return (
             <View style={styles.logoContainer}>
@@ -17,7 +27,7 @@ const CardView = () => {
     const renderCarDetails = () => (
         <View style={{ alignItems: 'center' }}>
             <Text style={styles.carBrand}>Lamborghini</Text>
-            <Text style={styles.carName}>MODEL</Text>
+            <Text style={styles.carName}>{carData?.carName}</Text>
         </View>
     )
     const renderCarImage = () => {
@@ -25,7 +35,7 @@ const CardView = () => {
             <Image style={styles.image}
                 source={
                     {
-                        uri: `${CAR_ASSETS_BASE_URL}${10}.png`
+                        uri: `${CAR_ASSETS_BASE_URL}${carData?.id}.png`
 
                     }
                 } />
@@ -34,7 +44,7 @@ const CardView = () => {
     const renderPriceControl = () => (
         <View style={styles.priceLabelContainer}>
             <Button title='<' color={"#01A6B6"} onPress={() => { }} />
-            <Text style={styles.priceLabel}>PREÇO</Text>
+            <Text style={styles.priceLabel}>{carData?.price}</Text>
             <Button title='>' color={"#01A6B6"} onPress={() => { }} />
         </View>
     )
